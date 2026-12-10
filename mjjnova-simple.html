@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#0f0b0b">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    /* Colors used on this site:
+       paper #0f0b0b   ink #e8c66a   soft text #b9a27a
+       lavender #d23a2f   pale lavender #2a0d0e   peach #d4a537 */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #0f0b0b; color: #e8c66a; font: 300 17px/1.6 Kalam, "Comic Sans MS", cursive; overflow-x: hidden; }
+    h1, h2, h3 { font-family: Caveat, cursive; font-weight: 500; line-height: 1.05; margin: 0; }
+    a { color: inherit; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(4vw, 16px); padding-right: max(4vw, 16px); }
+    .sk { fill: none; stroke: #e8c66a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    a:focus-visible, button:focus-visible { outline: 2px dashed #d23a2f; outline-offset: 4px; }
+
+    /* ===== Header ===== */
+    header { border-bottom: 1.5px solid #e8c66a; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 18px; padding-bottom: 18px; }
+    .logo { display: flex; align-items: center; gap: 10px; font: 500 44px/1 Caveat, cursive; letter-spacing: .06em; text-decoration: none; }
+    .logo svg { width: 26px; height: 26px; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 4px 26px; list-style: none; margin: 0; padding: 0; }
+    nav ul a { display: inline-block; padding: 8px 4px; font: 500 26px/1 Caveat, cursive; text-decoration: none; background: linear-gradient(90deg, #d23a2f, #e8c66a) left 88% / 100% 3px no-repeat; transition: background-size .25s; }
+    nav ul a:hover { background-size: 100% 9px; }
+
+    /* ===== Hero ===== */
+    .hero { position: relative; display: grid; grid-template-columns: 5fr 7fr; align-items: center; border-bottom: 1.5px solid #e8c66a; overflow: hidden; }
+    .hero .txt { position: relative; z-index: 1; padding: 64px 0 140px; }
+    .kick { display: inline-block; font: 400 18px/1.25 Kalam, cursive; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1.5px solid #e8c66a; margin: 0 0 22px; }
+    .hero h1, .community h2, .soon h2 { background: linear-gradient(100deg, #f3d98a, #e8c66a 45%, #d23a2f); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+    .hero h1 { font-size: clamp(50px, 7vw, 84px); line-height: .98; }
+    .hero p.sub { margin: 16px 0 26px; font-size: 18px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 24px; border: 1.6px solid #e8c66a; border-radius: 999px; font: 400 18px/1 Kalam, cursive; text-decoration: none; background: #0f0b0b; color: #e8c66a; transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 #d23a2f; background: linear-gradient(120deg, #2a0d0e, #0f0b0b); }
+    .sky { position: relative; align-self: stretch; min-height: 380px; }
+    .sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ridge { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(70px, 11vw, 130px); }
+    .tw { animation: tw 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .tw:nth-of-type(2n) { animation-delay: -1.4s; }
+    .tw:nth-of-type(3n) { animation-delay: -2.3s; }
+    @keyframes tw { 50% { opacity: .35; transform: scale(.75); } }
+
+    /* ===== Section cards ===== */
+    .band { padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(40px, 6vw, 80px); }
+    .sec-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 28px; }
+    .sec-h h2 { font-size: clamp(40px, 5vw, 52px); }
+    .sec-h p { margin: 0; color: #b9a27a; }
+    .sections { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+    .card { grid-column: span 2; display: flex; flex-direction: column; border: 1.6px solid #e8c66a; border-radius: 16px 20px 14px 18px; background: #0f0b0b; text-decoration: none; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+    .card:nth-child(4), .card:nth-child(5) { grid-column: span 3; }
+    .card:hover { transform: translate(-3px, -3px) rotate(-.4deg); box-shadow: 5px 5px 0 #d23a2f; }
+    .card .art { position: relative; aspect-ratio: 5 / 4; border-bottom: 1.6px solid #e8c66a; }
+    .card:nth-child(4) .art, .card:nth-child(5) .art { aspect-ratio: 16 / 9; }
+    .card .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .card .body { padding: 14px 20px 20px; }
+    .card h3 { font-size: 38px; }
+    .card p { margin: 6px 0 0; font-size: 16px; color: #b9a27a; }
+    .card .go { float: right; font: 500 24px/1 Caveat, cursive; color: #e0574b; }
+
+    /* ===== Community ===== */
+    .community { background: linear-gradient(120deg, #3a0e0f, #0f0b0b 55%, #2e2208); border-top: 1.5px solid #e8c66a; border-bottom: 1.5px solid #e8c66a; text-align: center; }
+    .community h2 { font-size: clamp(44px, 6vw, 64px); }
+    .community p { margin: 10px 0 0; font-size: 18px; }
+    .community svg { width: 60px; height: 60px; margin-bottom: 8px; }
+
+    /* ===== Coming soon screen (opens when a link to #coming-soon is clicked) ===== */
+    .soon { display: none; position: fixed; inset: 0; z-index: 10; place-items: center; text-align: center; padding: 24px; background: #0f0b0b; overflow: hidden; }
+    .soon:target { display: grid; }
+    .soon .hatch { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .soon .msg { position: relative; background: #0f0b0b; border: 1.6px solid #e8c66a; border-radius: 22px 18px 24px 16px; padding: 36px clamp(24px, 6vw, 64px); }
+    .soon .msg svg { width: 54px; height: 54px; }
+    .soon h2 { font-size: clamp(52px, 9vw, 88px); margin: 6px 0 10px; }
+    .soon p { margin: 0 0 22px; }
+
+    /* ===== Footer ===== */
+    footer { padding-top: 48px; padding-bottom: 32px; }
+    .fgrid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+    footer h2 { font-size: clamp(40px, 5.5vw, 56px); }
+    footer p { margin: 10px 0 0; }
+    .small { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 36px; padding-top: 16px; border-top: 1.5px dashed #5a4a2e; font-size: 15px; color: #b9a27a; }
+
+    /* ===== Phones and small screens ===== */
+    @media (max-width: 900px) {
+      .sections { grid-template-columns: 1fr 1fr; }
+      .card, .card:nth-child(4) { grid-column: span 1; }
+      .card:nth-child(5) { grid-column: span 2; }
+    }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero .txt { padding-bottom: 10px; }
+      .sky { min-height: 300px; margin-bottom: 60px; }
+    }
+    @media (max-width: 560px) {
+      .sections { grid-template-columns: 1fr; }
+      .card, .card:nth-child(4), .card:nth-child(5) { grid-column: span 1; }
+      .card:nth-child(4) .art, .card:nth-child(5) .art { aspect-ratio: 5 / 4; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <!-- Shared drawing pieces: hatching patterns, pencil wobble, star shape -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:#d23a2f;stroke-width:1.5"/></pattern>
+      <pattern id="hatch2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:#b9a27a;stroke-width:1"/></pattern>
+      <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+      <radialGradient id="fade" cx=".6" cy=".35" r=".65"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <mask id="skyMask"><rect width="700" height="440" fill="url(#fade)"/></mask>
+      <symbol id="st" viewBox="-12 -12 24 24" overflow="visible"><path d="M0-11C.8-3 3-.8 11 0 3 .8.8 3 0 11-.8 3-3 .8-11 0-3-.8-.8-3 0-11Z" style="fill:#0f0b0b;stroke:#e8c66a;stroke-width:1.3;stroke-linejoin:round"/></symbol>
+      <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d23a2f"/><stop offset="1" stop-color="#e8c66a"/></linearGradient>
+      <linearGradient id="rgv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a1a17"/><stop offset="1" stop-color="#d23a2f"/></linearGradient>
+      <radialGradient id="disc"><stop offset=".35" stop-color="#2a1a12"/><stop offset="1" stop-color="#0f0b0b"/></radialGradient>
+      <radialGradient id="glow" cx=".65" cy=".4" r=".7"><stop offset="0" stop-color="#d23a2f" stop-opacity=".55"/><stop offset=".55" stop-color="#7a1a17" stop-opacity=".25"/><stop offset="1" stop-color="#0f0b0b" stop-opacity="0"/></radialGradient>
+      <radialGradient id="cglow" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#d23a2f" stop-opacity=".35"/><stop offset="1" stop-color="#0f0b0b" stop-opacity="0"/></radialGradient>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top" id="top">NOVA <svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#st" x="-12" y="-12" width="24" height="24"/></svg></a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="https://open.spotify.com/artist/5WIfUQ0oOAmlAcdIYyheZR" target="_blank" rel="noopener">Music</a></li>
+          <li><a href="#universe">Universe</a></li>
+          <li><a href="https://www.instagram.com/thisisnova___/" target="_blank" rel="noopener">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Welcome section -->
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="txt">
+        <p class="kick">Welcome to<br>my universe</p>
+        <h1 id="hero-title">Be the light in a chaotic world.</h1>
+        <p class="sub">Music. Stories. Connection.</p>
+        <a class="btn" href="#universe">Enter the universe ↓</a>
+      </div>
+      <div class="sky" aria-hidden="true">
+        <svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice">
+          <rect width="700" height="440" fill="url(#glow)"/>
+          <g mask="url(#skyMask)"><rect width="700" height="440" fill="url(#hatch)" opacity=".75"/></g>
+          <g filter="url(#rough)">
+            <path d="M70 0C60 130 150 250 300 290 430 322 560 280 640 200" class="sk" style="stroke-width:1.8"/>
+            <path d="M96 0C92 110 170 225 300 262" class="sk" style="stroke-width:.8;opacity:.6"/>
+            <ellipse cx="420" cy="215" rx="300" ry="52" transform="rotate(-16 420 215)" class="sk" style="stroke-width:2"/>
+            <ellipse cx="420" cy="215" rx="292" ry="46" transform="rotate(-16 420 215)" class="sk" style="stroke-width:.8;opacity:.6"/>
+          </g>
+          <use class="tw" href="#st" x="590" y="60" width="34" height="34"/>
+          <use class="tw" href="#st" x="520" y="110" width="16" height="16"/>
+          <use class="tw" href="#st" x="602" y="210" width="26" height="26"/>
+          <use class="tw" href="#st" x="440" y="290" width="26" height="26"/>
+          <use class="tw" href="#st" x="645" y="310" width="20" height="20"/>
+          <use class="tw" href="#st" x="200" y="230" width="22" height="22"/>
+          <use class="tw" href="#st" x="250" y="345" width="14" height="14"/>
+        </svg>
+      </div>
+      <svg class="ridge" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 118 120 104 200 82 260 96 330 70 420 92 470 80 520 64 590 30 640 52 700 38 760 66 820 44 880 22 940 50 1010 40 1080 70 1140 60 1200 84V130H0Z" fill="url(#hatch2)" opacity=".5"/>
+        <path d="M0 118 120 104 200 82 260 96 330 70 420 92 470 80 520 64 590 30 640 52 700 38 760 66 820 44 880 22 940 50 1010 40 1080 70 1140 60 1200 84" class="sk" filter="url(#rough)"/>
+        <path d="M590 30 610 60 600 82M880 22 900 56 892 90M330 70 346 96M700 38 716 72" class="sk" style="stroke-width:1;opacity:.7"/>
+      </svg>
+    </section>
+
+    <!-- Main sections: each card is a link -->
+    <section class="wrap band" id="universe" aria-labelledby="uni-title">
+      <div class="sec-h"><h2 id="uni-title">The universe</h2><p>Pick a door.</p></div>
+      <div class="sections">
+
+        <!-- Music → Spotify -->
+        <a class="card" id="music" href="https://open.spotify.com/artist/5WIfUQ0oOAmlAcdIYyheZR" target="_blank" rel="noopener">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 250 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="250" height="200" fill="url(#cglow)"/>
+            <rect width="250" height="200" fill="url(#hatch)" opacity=".4"/>
+            <circle cx="125" cy="100" r="78" class="sk" style="fill:url(#disc)"/>
+            <circle cx="125" cy="100" r="64" class="sk" style="stroke:#e8c66a;stroke-width:.8;opacity:.4"/>
+            <circle cx="125" cy="100" r="50" class="sk" style="stroke:#e8c66a;stroke-width:.8;opacity:.4"/>
+            <path d="M68 70A66 66 0 0 1 96 44" class="sk" style="stroke:#e8c66a;stroke-width:3;opacity:.5"/>
+            <circle cx="125" cy="100" r="28" fill="url(#rg)"/>
+            <use href="#st" x="113" y="88" width="24" height="24"/>
+            <g filter="url(#rough)"><path d="M222 26 222 36 188 118" class="sk" style="stroke-width:3"/><circle cx="222" cy="26" r="9" class="sk" style="fill:#0f0b0b"/><rect x="180" y="112" width="14" height="20" rx="3" transform="rotate(25 187 122)" class="sk" style="fill:#0f0b0b"/></g>
+          </svg></div>
+          <div class="body"><span class="go">Spotify ↗</span><h3>Music</h3><p>Listen to NOVA.</p></div>
+        </a>
+
+        <!-- Find Your Light → coming soon -->
+        <a class="card" id="light" href="#coming-soon">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 250 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="250" height="200" fill="url(#cglow)"/>
+            <rect width="250" height="200" fill="url(#hatch)" opacity=".45"/>
+            <g filter="url(#rough)">
+              <path d="M40 0C60 50 90 85 118 112M210 0C190 50 160 85 132 112" class="sk" style="stroke-dasharray:6 3;stroke-width:3"/>
+              <circle cx="125" cy="118" r="7" class="sk" style="fill:#0f0b0b"/>
+              <path d="M98 132 112 138M152 132 138 138M88 160 106 157M162 160 144 157M100 186 113 174M150 186 137 174" class="sk" style="stroke-width:1.1"/>
+            </g>
+            <use href="#st" x="91" y="125" width="68" height="68"/>
+            <use class="tw" href="#st" x="190" y="96" width="18" height="18"/>
+            <use class="tw" href="#st" x="40" y="150" width="16" height="16"/>
+          </svg></div>
+          <div class="body"><h3>Find Your Light</h3><p>A little message from NOVA.</p></div>
+        </a>
+
+        <!-- Surprise → coming soon -->
+        <a class="card" id="surprise" href="#coming-soon">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 250 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="250" height="200" fill="url(#cglow)"/>
+            <rect width="250" height="200" fill="url(#hatch2)" opacity=".3"/>
+            <g filter="url(#rough)">
+              <rect x="70" y="96" width="110" height="84" class="sk" style="fill:url(#rgv)"/>
+              <rect x="62" y="78" width="126" height="24" class="sk" style="fill:#0f0b0b"/>
+              <path d="M118 78V180M132 78V180" class="sk" style="fill:none"/>
+              <rect x="118" y="78" width="14" height="102" style="fill:#e8c66a;opacity:.9"/>
+              <path d="M125 78C100 50 84 66 100 76 108 80 118 79 125 78 132 79 142 80 150 76 166 66 150 50 125 78Z" class="sk" style="fill:url(#rg)"/>
+              <path d="M46 64 56 56M200 60 212 52M40 112 30 116M214 110 226 114M196 30 200 18M56 30 50 20" class="sk" style="stroke-width:1.2"/>
+            </g>
+            <text x="125" y="150" text-anchor="middle" style="font:700 42px Caveat,cursive;fill:#0f0b0b">?</text>
+            <use class="tw" href="#st" x="30" y="40" width="22" height="22"/>
+            <use class="tw" href="#st" x="200" y="74" width="26" height="26"/>
+            <use class="tw" href="#st" x="190" y="150" width="16" height="16"/>
+          </svg></div>
+          <div class="body"><h3>SURPRISE</h3><p>Something is on the way.</p></div>
+        </a>
+
+        <!-- Fashion → coming soon -->
+        <a class="card" id="fashion" href="#coming-soon">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="180" fill="url(#cglow)"/>
+            <rect width="320" height="180" fill="url(#hatch)" opacity=".4"/>
+            <g filter="url(#rough)">
+              <path d="M0 22H320" class="sk" style="stroke-width:3"/>
+              <path d="M110 22V34C110 40 120 40 120 46L70 62H150L120 46" class="sk"/>
+              <path d="M86 62 74 70 80 82 90 78 82 168H158L150 78 160 82 166 70 154 62Z" class="sk" style="fill:#0f0b0b"/>
+              <path d="M96 62C104 76 136 76 144 62M86 112H154" class="sk" style="stroke-width:1.1"/>
+              <path d="M210 22V34C210 40 220 40 220 46L180 62H260L220 46" class="sk"/>
+              <path d="M186 62 176 120 194 120 198 92 206 168H234L242 92 246 120 264 120 254 62Z" class="sk" style="fill:url(#rgv)"/>
+              <path d="M220 62V160M214 82H226" class="sk" style="stroke-width:1.1"/>
+            </g>
+            <use href="#st" x="108" y="92" width="24" height="24"/>
+            <use class="tw" href="#st" x="276" y="80" width="20" height="20"/>
+            <use class="tw" href="#st" x="30" y="110" width="18" height="18"/>
+          </svg></div>
+          <div class="body"><h3>Fashion</h3><p>NOVA's style, coming soon.</p></div>
+        </a>
+
+        <!-- Behind NOVA → Instagram -->
+        <a class="card" id="about" href="https://www.instagram.com/thisisnova___/" target="_blank" rel="noopener">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="180" fill="url(#cglow)"/>
+            <rect width="320" height="180" fill="url(#hatch2)" opacity=".3"/>
+            <g transform="rotate(-8 150 110)" filter="url(#rough)">
+              <path d="M50 40 250 30 262 196 58 206Z" class="sk" style="fill:#0f0b0b"/>
+              <path d="M74 96 240 86M76 118 242 108M78 140 244 130M80 162 246 152" class="sk" style="stroke:#d23a2f;stroke-width:1"/>
+            </g>
+            <g transform="rotate(-8 150 110)">
+              <text x="76" y="76" style="font:500 26px Caveat,cursive;fill:#e8c66a">Lyrics</text>
+              <text x="92" y="112" style="font:400 18px Caveat,cursive;fill:#e8c66a">A little light</text>
+              <text x="104" y="134" style="font:400 18px Caveat,cursive;fill:#e8c66a">in a chaotic world…</text>
+            </g>
+            <use href="#st" x="150" y="40" width="20" height="20"/>
+            <g filter="url(#rough)">
+              <path d="M240 64C232 14 304 0 312 54" class="sk" style="stroke-width:5"/>
+              <rect x="226" y="56" width="26" height="40" rx="10" class="sk" style="fill:#e8c66a"/>
+              <rect x="300" y="46" width="26" height="40" rx="10" class="sk" style="fill:#e8c66a"/>
+            </g>
+          </svg></div>
+          <div class="body"><span class="go">Instagram ↗</span><h3>Behind NOVA</h3><p>Get to know the artist.</p></div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Future fan community -->
+    <section class="community band" aria-labelledby="comm-title">
+      <div class="wrap">
+        <svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#st" x="-12" y="-12" width="24" height="24"/></svg>
+        <h2 id="comm-title">Become a Supernova.</h2>
+        <p>Fan community coming soon.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Coming soon screen (opens when Find Your Light, SURPRISE or Fashion is clicked) -->
+  <section id="coming-soon" class="soon" aria-labelledby="soon-title">
+    <svg class="hatch" aria-hidden="true"><rect width="100%" height="100%" fill="url(#hatch)" opacity=".45"/></svg>
+    <div class="msg">
+      <svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#st" x="-12" y="-12" width="24" height="24"/></svg>
+      <h2 id="soon-title">Coming soon.</h2>
+      <p>This part of the universe is still being built.</p>
+      <a class="btn" href="#universe">← Back to NOVA</a>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="fgrid">
+        <div>
+          <h2>Say hi to the universe.</h2>
+          <p>Contact: <a href="mailto:hello@nova-music.example">hello@nova-music.example</a></p>
+        </div>
+        <a class="btn" href="https://www.instagram.com/thisisnova___/" target="_blank" rel="noopener">@thisisnova___ ↗</a>
+      </div>
+      <div class="small">
+        <span>NOVA ✦ A little light in a chaotic world.</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
